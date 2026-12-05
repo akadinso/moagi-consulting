@@ -1,26 +1,283 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+@theme {
+  /* Professional Navy Primary - Trust, Stability, Corporate */
+  --color-primary: oklch(0.35 0.18 255);
+  --color-primary-foreground: oklch(0.99 0 0);
+  
+  /* Warm Gold Accent - Premium, Growth, Excellence */
+  --color-accent: oklch(0.75 0.15 85);
+  --color-accent-foreground: oklch(0.15 0.02 255);
+  
+  /* Soft Slate Secondary - Professional neutrals */
+  --color-secondary: oklch(0.96 0.01 255);
+  --color-secondary-foreground: oklch(0.2 0.02 255);
+  
+  /* Muted - Subtle backgrounds */
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.45 0.02 255);
+  
+  /* Background & Foreground */
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.15 0.02 255);
+  
+  /* Card & Popover */
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.15 0.02 255);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.15 0.02 255);
+  
+  /* Borders & Inputs */
+  --color-border: oklch(0.9 0.01 255);
+  --color-input: oklch(0.9 0.01 255);
+  --color-ring: oklch(0.35 0.18 255);
+  
+  /* Destructive - Professional red */
+  --color-destructive: oklch(0.52 0.22 25);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  
+  /* Charts - Professional palette */
+  --color-chart-1: oklch(0.35 0.18 255);   /* Primary navy */
+  --color-chart-2: oklch(0.75 0.15 85);    /* Gold accent */
+  --color-chart-3: oklch(0.55 0.18 160);   /* Teal */
+  --color-chart-4: oklch(0.65 0.15 80);    /* Green */
+  --color-chart-5: oklch(0.7 0.12 40);     /* Amber */
+  
+  /* Sidebar */
+  --color-sidebar: oklch(0.98 0.01 255);
+  --color-sidebar-foreground: oklch(0.15 0.02 255);
+  --color-sidebar-primary: oklch(0.35 0.18 255);
+  --color-sidebar-primary-foreground: oklch(0.99 0 0);
+  --color-sidebar-accent: oklch(0.95 0.01 255);
+  --color-sidebar-accent-foreground: oklch(0.2 0.02 255);
+  --color-sidebar-border: oklch(0.9 0.01 255);
+  --color-sidebar-ring: oklch(0.35 0.18 255);
+  
+  /* Radius - Subtle rounding for corporate feel */
+  --radius: 0.5rem;
+  --radius-sm: 0.3rem;
+  --radius-md: 0.4rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --radius-4xl: 1.5rem;
+  
+  /* Fonts */
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  --color-background: oklch(0.12 0.02 255);
+  --color-foreground: oklch(0.98 0 0);
+  --color-card: oklch(0.16 0.02 255);
+  --color-card-foreground: oklch(0.98 0 0);
+  --color-popover: oklch(0.16 0.02 255);
+  --color-popover-foreground: oklch(0.98 0 0);
+  --color-primary: oklch(0.55 0.18 255);
+  --color-primary-foreground: oklch(0.99 0 0);
+  --color-secondary: oklch(0.22 0.02 255);
+  --color-secondary-foreground: oklch(0.98 0 0);
+  --color-muted: oklch(0.18 0.02 255);
+  --color-muted-foreground: oklch(0.65 0.02 255);
+  --color-accent: oklch(0.75 0.15 85);
+  --color-accent-foreground: oklch(0.15 0.02 255);
+  --color-destructive: oklch(0.55 0.2 25);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  --color-border: oklch(1 0 0 / 10%);
+  --color-input: oklch(1 0 0 / 15%);
+  --color-ring: oklch(0.55 0.18 255);
+  --color-chart-1: oklch(0.55 0.18 255);
+  --color-chart-2: oklch(0.75 0.15 85);
+  --color-chart-3: oklch(0.6 0.18 160);
+  --color-chart-4: oklch(0.7 0.15 80);
+  --color-chart-5: oklch(0.75 0.12 40);
+  --color-sidebar: oklch(0.16 0.02 255);
+  --color-sidebar-foreground: oklch(0.98 0 0);
+  --color-sidebar-primary: oklch(0.55 0.18 255);
+  --color-sidebar-primary-foreground: oklch(0.99 0 0);
+  --color-sidebar-accent: oklch(0.22 0.02 255);
+  --color-sidebar-accent-foreground: oklch(0.98 0 0);
+  --color-sidebar-border: oklch(1 0 0 / 10%);
+  --color-sidebar-ring: oklch(0.55 0.18 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+  .animate-slide-down {
+    animation: slideDown 0.5s ease-out;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  .gradient-text-reverse {
+    @apply bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+  .btn-primary-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-transparent text-primary font-semibold text-base border-2 border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-secondary text-secondary-foreground font-semibold text-base hover:bg-secondary/80 transition-all duration-300 border border-border focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent text-accent-foreground font-semibold text-base hover:bg-accent/90 transition-all duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-transparent text-foreground font-semibold text-base border-2 border-border hover:border-primary hover:text-primary transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+  
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium;
+  }
+  .badge-accent {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium;
+  }
+  .badge-success {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-chart-4/10 text-chart-4 text-sm font-medium;
+  }
+  
+  /* Layout */
+
+  .page-hero {
+    @apply relative min-h-screen flex items-center justify-center overflow-hidden;
+  }
+  .page-hero-bg {
+    @apply absolute inset-0 -z-20;
+  }
+  
+  /* Cards */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-primary/50;
+  }
+  .card-elevated {
+    @apply bg-background border border-border shadow-lg rounded-2xl;
+  }
+  .card-premium {
+    @apply bg-gradient-to-br from-background to-secondary/50 border border-border/50 shadow-xl rounded-2xl;
+  }
+  
+  /* Stats */
+  .stat-card {
+    @apply p-6 rounded-2xl bg-background border border-border text-center;
+  }
+  .stat-icon {
+    @apply mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary;
+  }
+  .stat-icon-accent {
+    @apply mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent;
+  }
+  .stat-value {
+    @apply font-bold text-foreground text-3xl sm:text-4xl;
+  }
+  .stat-label {
+    @apply text-muted-foreground text-sm mt-1;
+  }
+  
+  /* Features */
+  .feature-card {
+    @apply p-6 rounded-2xl bg-background border border-border hover:border-primary/50 hover:shadow-lg transition-all duration-300;
+  }
+  .feature-icon {
+    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary;
+  }
+  .feature-icon-accent {
+    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent;
+  }
+  
+  /* Contact */
+  .contact-card {
+    @apply p-6 rounded-2xl bg-background border border-border hover:border-primary/50 hover:shadow-lg transition-all duration-300;
+  }
+  .contact-icon {
+    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary;
+  }
+  
+  /* Benefits */
+  .benefit-item {
+    @apply flex items-start gap-3;
+  }
+  .benefit-icon {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary;
+  }
+  .benefit-icon-accent {
+    @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent;
+  }
+  
+  /* Gradients */
+  .bg-gradient-hero {
+    @apply bg-gradient-to-br from-primary/95 via-primary/80 to-primary/60;
+  }
+  .bg-gradient-section {
+    @apply bg-gradient-to-br from-primary/5 via-transparent to-accent/5;
+  }
+  .bg-gradient-card {
+    @apply bg-gradient-to-br from-background to-secondary/50;
+  }
+  .bg-gradient-premium {
+    @apply bg-gradient-to-br from-primary/10 via-transparent to-accent/10;
+  }
+  
+  /* Text gradients */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent;
+  }
+  .text-gradient-premium {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
 }
